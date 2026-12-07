@@ -1,0 +1,389 @@
+import { useState } from "react";
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
+import "./App.css";
+
+function App() {
+  const [selectedDate, setSelectedDate] = useState(
+    new Date()
+  );
+
+  const [reservations, setReservations] = useState([
+    {
+      date: "2026-11-25",
+      lane: 1,
+      start: 440,
+      end: 500,
+      name: "Bartosz",
+    },
+  ]);
+
+  const [showForm, setShowForm] = useState(false);
+
+  const [formData, setFormData] = useState({
+    date: "",
+    lane: "",
+    start: 0,
+    duration: 60,
+    name: "",
+  });
+
+  const lanes = [1, 2, 3, 4, 5, 6];
+
+  const timeSlots = [];
+
+  for (
+    let minutes = 6 * 60;
+    minutes <= 24 * 60;
+    minutes += 10
+  ) {
+    timeSlots.push(minutes);
+  }
+
+  function formatTime(totalMinutes) {
+    const hour = Math.floor(
+      totalMinutes / 60
+    );
+
+    const minute = totalMinutes % 60;
+
+    return `${String(hour).padStart(
+      2,
+      "0"
+    )}:${String(minute).padStart(
+      2,
+      "0"
+    )}`;
+  }
+
+  function openReservationForm(
+    day,
+    lane,
+    startMinutes
+  ) {
+    setFormData({
+      date: day.toISOString().split("T")[0],
+      lane,
+      start: startMinutes,
+      duration: 60,
+      name: "",
+    });
+
+    setShowForm(true);
+  }
+
+  function saveReservation() {
+    const newReservation = {
+      date: formData.date,
+      lane: formData.lane,
+      start: formData.start,
+      end:
+        formData.start +
+        formData.duration,
+      name: formData.name,
+    };
+
+    setReservations((prev) => [
+      ...prev,
+      newReservation,
+    ]);
+
+    setShowForm(false);
+  }
+
+  function getReservation(
+    day,
+    lane,
+    minutes
+  ) {
+    const currentDate = day
+      .toISOString()
+      .split("T")[0];
+
+    return reservations.find(
+      (reservation) =>
+        reservation.date ===
+        currentDate &&
+        reservation.lane === lane &&
+        minutes >=
+        reservation.start &&
+        minutes < reservation.end
+    );
+  }
+
+  function hasReservation(date) {
+    const currentDate = date
+      .toISOString()
+      .split("T")[0];
+
+    return reservations.some(
+      (reservation) =>
+        reservation.date ===
+        currentDate
+    );
+  }
+  function deleteReservation(reservationToDelete) {
+    const confirmDelete = window.confirm(
+      `Czy usunąć rezerwację ${reservationToDelete.name}?`
+    );
+
+    if (!confirmDelete) return;
+
+    setReservations((prev) =>
+      prev.filter(
+        (reservation) =>
+          !(
+            reservation.date === reservationToDelete.date &&
+            reservation.lane === reservationToDelete.lane &&
+            reservation.start === reservationToDelete.start
+          )
+      )
+    );
+  }
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginBottom: "20px",
+        }}
+      >
+        <Calendar
+          onChange={setSelectedDate}
+          value={selectedDate}
+          tileClassName={({
+            date,
+            view,
+          }) => {
+            if (
+              view === "month" &&
+              hasReservation(date)
+            ) {
+              return "reserved-day";
+            }
+
+            return null;
+          }}
+        />
+      </div>
+
+      <h2>Grafik dnia</h2>
+
+      <table
+        border="1"
+        style={{
+          borderCollapse: "collapse",
+          textAlign: "center",
+          margin: "0 auto",
+        }}
+      >
+        <thead>
+          <tr>
+            <th>Godzina</th>
+
+            {lanes.map((lane) => (
+              <th key={lane}>
+                {selectedDate.toLocaleDateString(
+                  "pl-PL",
+                  {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "numeric",
+                    year: "numeric",
+                  }
+                )}
+
+                <br />
+
+                Tor {lane}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody>
+          {timeSlots.map(
+            (minutes) => (
+              <tr key={minutes}>
+                <td>
+                  {formatTime(
+                    minutes
+                  )}
+                </td>
+
+                {lanes.map(
+                  (lane) => {
+                    const reservation =
+                      getReservation(
+                        selectedDate,
+                        lane,
+                        minutes
+                      );
+
+                    return (
+                      <td
+                        key={`${lane}-${minutes}`}
+                        onClick={() => {
+                          if (reservation) {
+                            deleteReservation(reservation);
+                          } else {
+                            openReservationForm(
+                              selectedDate,
+                              lane,
+                              minutes
+                            );
+                          }
+                        }}
+
+                        style={{
+                          backgroundColor:
+                            reservation
+                              ? "red"
+                              : "white",
+
+                          color:
+                            reservation
+                              ? "white"
+                              : "black",
+
+                          cursor:
+                            reservation
+                              ? "not-allowed"
+                              : "pointer",
+
+                          minWidth:
+                            "120px",
+
+                          height:
+                            "35px",
+                        }}
+                      >
+                        {reservation
+                          ? reservation.name
+                          : ""}
+                      </td>
+                    );
+                  }
+                )}
+              </tr>
+            )
+          )}
+        </tbody>
+      </table>
+
+      {showForm && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3>
+              Nowa rezerwacja
+            </h3>
+
+            <p>
+              Data:
+              {" "}
+              {formData.date}
+            </p>
+
+            <p>
+              Tor:
+              {" "}
+              {formData.lane}
+            </p>
+
+            <p>
+              Start:
+              {" "}
+              {formatTime(
+                formData.start
+              )}
+            </p>
+
+            <input
+              type="text"
+              placeholder="Imię i nazwisko lub nazwa Firmy"
+              value={
+                formData.name
+              }
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  name:
+                    e.target
+                      .value,
+                })
+              }
+            />
+
+            <br />
+            <br />
+
+            <select
+              value={
+                formData.duration
+              }
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  duration:
+                    Number(
+                      e.target
+                        .value
+                    ),
+                })
+              }
+            >
+              <option value={30}>
+                30 min
+              </option>
+
+              <option value={40}>
+                40 min
+              </option>
+
+              <option value={50}>
+                50 min
+              </option>
+
+              <option value={60}>
+                60 min
+              </option>
+
+              <option value={90}>
+                90 min
+              </option>
+            </select>
+
+            <br />
+            <br />
+
+            <button
+              onClick={
+                saveReservation
+              }
+            >
+              Zarezerwuj
+            </button>
+
+            <button
+              style={{
+                marginLeft:
+                  "10px",
+              }}
+              onClick={() =>
+                setShowForm(
+                  false
+                )
+              }
+            >
+              Anuluj
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;

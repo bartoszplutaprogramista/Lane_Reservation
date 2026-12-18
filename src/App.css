@@ -43,7 +43,7 @@
   padding: 8px;
 }
 
-.reserved-day {
+/* .reserved-day {
   background: red !important;
   color: white !important;
 }
@@ -52,6 +52,68 @@
   background: red !important;
   color: white !important;
   border-radius: 50%;
+} */
+.reserved-day {
+  background: red !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+/* Rezerwacja w dzisiejszym dniu */
+/* .react-calendar__tile--now.reserved-day, */
+
+/* Rezerwacja w aktualnie wybranym dniu */
+/* .react-calendar__tile--active.reserved-day {
+  background: radial-gradient(
+    ellipse 22px 18px at center,
+    red 98%,
+    #006edc 100%
+  ) !important;
+
+  color: white !important;
+  border-radius: 0 !important;
+} */
+/* Dzisiejszy dzień */
+.react-calendar__tile--now {
+  background-color: #006edc !important;
+  color: white !important;
+  border-radius: 0 !important;
+}
+
+/* Inny zaznaczony dzień */
+.react-calendar__tile--active:not(.react-calendar__tile--now) {
+  background-color: #69b96b !important;
+  color: white !important;
+  border-radius: 0 !important;
+}
+
+/* Wszystkie dni z rezerwacją */
+.react-calendar__tile.reserved-day,
+.react-calendar__tile.reserved-day:hover,
+.react-calendar__tile.reserved-day:focus {
+  background-image: radial-gradient(
+    ellipse 22px 18px at center,
+    red 98%,
+    transparent 100%
+  ) !important;
+
+  background-color: white !important;
+  color: white !important;
+  border-radius: 0 !important;
+}
+
+/* Dzisiejszy dzień z rezerwacją */
+.react-calendar__tile--now.reserved-day,
+.react-calendar__tile--now.reserved-day:hover,
+.react-calendar__tile--now.reserved-day:focus {
+  background-color: #006edc !important;
+}
+
+/* Inny zaznaczony dzień z rezerwacją */
+.react-calendar__tile--active.reserved-day:not(.react-calendar__tile--now),
+.react-calendar__tile--active.reserved-day:not(.react-calendar__tile--now):hover,
+.react-calendar__tile--active.reserved-day:not(.react-calendar__tile--now):focus {
+  background-color: #69b96b !important;
 }
 
 table {

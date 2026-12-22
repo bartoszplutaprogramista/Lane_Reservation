@@ -99,7 +99,7 @@ function App() {
     setShowForm(true);
   }
 
-  async function saveReservation() {
+  function saveReservation() {
     const newStart = formData.start;
     const newEnd = formData.start + formData.duration;
 
@@ -113,6 +113,43 @@ function App() {
         newEnd > reservation.start
       );
     });
+
+    // Jeżeli występuje konflikt
+    if (conflict) {
+      alert(
+        "Ten tor jest już zarezerwowany w wybranych godzinach!"
+      );
+
+      return;
+    }
+
+    // Sprawdzenie nazwy rezerwującego
+    if (!formData.name.trim()) {
+      alert("Podaj imię i nazwisko lub nazwę firmy!");
+      return;
+    }
+
+    // Sprawdzenie godzin otwarcia
+    if (newStart < 360 || newEnd > 1440) {
+      alert("Rezerwacja musi mieścić się między 06:00 a 24:00!");
+      return;
+    }
+
+    // Utworzenie rezerwacji
+    const newReservation = {
+      date: formData.date,
+      lane: formData.lane,
+      start: newStart,
+      end: newEnd,
+      name: formData.name.trim(),
+    };
+
+    // Zapisanie rezerwacji
+    setReservations((prev) => [
+      ...prev,
+      newReservation,
+    ]);
+>>>>>>> 6f837c9c7bb9b4176288227848f6d28f6538e47c
 
     // Jeżeli występuje konflikt
     if (conflict) {
@@ -156,6 +193,25 @@ function App() {
       if (error.status === 409) loadReservations();
     }
   }
+
+  // function saveReservation() {
+  //   const newReservation = {
+  //     date: formData.date,
+  //     lane: formData.lane,
+  //     start: formData.start,
+  //     end:
+  //       formData.start +
+  //       formData.duration,
+  //     name: formData.name,
+  //   };
+
+  //   setReservations((prev) => [
+  //     ...prev,
+  //     newReservation,
+  //   ]);
+
+  //   setShowForm(false);
+  // }
 
   function getReservation(
     day,

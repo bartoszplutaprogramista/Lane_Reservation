@@ -99,7 +99,7 @@ function App() {
     setShowForm(true);
   }
 
-  function saveReservation() {
+  async function saveReservation() {
     const newStart = formData.start;
     const newEnd = formData.start + formData.duration;
 
@@ -149,7 +149,6 @@ function App() {
       ...prev,
       newReservation,
     ]);
->>>>>>> 6f837c9c7bb9b4176288227848f6d28f6538e47c
 
     // Jeżeli występuje konflikt
     if (conflict) {

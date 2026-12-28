@@ -166,7 +166,7 @@ app.post("/api/reservations", requireAuth, async (req, res) => {
     Number.isInteger(start) && Number.isInteger(end) &&
     start >= 360 && end <= 1440 &&
     start % 10 === 0 && end % 10 === 0 &&
-    end - start >= 30 && end - start <= 90 &&
+    end - start >= 30 && end - start <= 120 &&
     name.length > 0 && name.length <= 100;
 
   if (!valid) {

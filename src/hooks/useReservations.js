@@ -5,6 +5,9 @@ import { CLOSING, OPENING } from "../utils/time";
 export default function useReservations(user, onSessionExpired) {
   const [reservations, setReservations] = useState([]);
 
+  const [message, setMessage] = useState("");
+  const closeMessage = useCallback(() => setMessage(""), []);
+
   const clearReservations = useCallback(() => setReservations([]), []);
 
   const handleError = useCallback(
@@ -34,17 +37,17 @@ export default function useReservations(user, onSessionExpired) {
     );
 
     if (conflict) {
-      alert("Ten tor jest już zarezerwowany w wybranych godzinach!");
+      setMessage("Ten tor jest już zarezerwowany w wybranych godzinach!");
       return false;
     }
 
     if (!name) {
-      alert("Podaj imię i nazwisko lub nazwę firmy!");
+      setMessage("Podaj imię i nazwisko lub nazwę firmy!");
       return false;
     }
 
     if (start < OPENING || end > CLOSING) {
-      alert("Rezerwacja musi mieścić się między 06:00 a 24:00!");
+      setMessage("Rezerwacja musi mieścić się między 06:00 a 24:00!");
       return false;
     }
 
@@ -80,5 +83,13 @@ export default function useReservations(user, onSessionExpired) {
     }
   }
 
-  return { reservations, addReservation, deleteReservation, clearReservations };
+  // return { reservations, addReservation, deleteReservation, clearReservations };
+  return {
+  reservations,
+  addReservation,
+  deleteReservation,
+  clearReservations,
+  message,
+  closeMessage,
+};
 }

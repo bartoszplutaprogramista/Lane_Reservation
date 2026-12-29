@@ -8,6 +8,7 @@ import ReservationModal from "./components/ReservationModal";
 import UserBar from "./components/UserBar";
 import useReservations from "./hooks/useReservations";
 import SchedulePreview from "./components/SchedulePreview";
+import Notification from "./components/Notification";
 // po komponentach, żeby nasze style nadpisywały style kalendarza
 import "./App.css";
 
@@ -23,8 +24,17 @@ function App() {
     setDraft(null);
   }, []);
 
-  const { reservations, addReservation, deleteReservation, clearReservations } =
-    useReservations(user, endSession);
+
+  // const { reservations, addReservation, deleteReservation, clearReservations } =
+  //   useReservations(user, endSession);
+  const {
+  reservations,
+  addReservation,
+  deleteReservation,
+  clearReservations,
+  message,
+  closeMessage,
+} = useReservations(user, endSession);
 
   function handleLogin(session) {
     saveSession(session);
@@ -33,6 +43,7 @@ function App() {
 
   function logout() {
     clearReservations();
+    closeMessage();
     endSession();
   }
 
@@ -44,14 +55,25 @@ function App() {
     if (await addReservation(reservation)) setDraft(null);
   }
 
+  // if (!user) {
+  //   return <AuthPanel onLogin={handleLogin} />;
+  // }
+
   if (!user) {
-    return <AuthPanel onLogin={handleLogin} />;
+    return (
+      <>
+        <Notification message={message} onClose={closeMessage} />
+        <AuthPanel onLogin={handleLogin} />
+      </>
+    );
   }
 
   return (
     <div style={{ padding: "20px" }}>
+      <Notification message={message} onClose={closeMessage} />
       <UserBar name={user.name} onLogout={logout} />
 
+<div className="calendar-row">
       <ReservationCalendar
         value={selectedDate}
         onChange={setSelectedDate}
@@ -59,6 +81,7 @@ function App() {
       />
 
       <SchedulePreview day={selectedDate} reservations={reservations} />
+</div>
 
       <DaySchedule
         day={selectedDate}

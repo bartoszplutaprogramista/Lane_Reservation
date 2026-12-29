@@ -45,11 +45,12 @@ export default function AuthPanel({ onLogin }) {
 
       {error && <p className="auth-error">{error}</p>}
 
-      <button type="submit" disabled={busy}>
+      <button type="submit" className="btn btn-primary" disabled={busy}>
         {isRegister ? "Zarejestruj się" : "Zaloguj się"}
       </button>
       <button
         type="button"
+        className="btn btn-secondary"
         onClick={() => {
           setIsRegister(!isRegister);
           setError("");

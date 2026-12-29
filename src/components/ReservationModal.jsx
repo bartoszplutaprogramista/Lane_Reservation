@@ -10,8 +10,8 @@ export default function ReservationModal({ date, lane, start, defaultName, onSav
   }
 
   return (
-    <div className="modal">
-      <div className="modal-content">
+    <div className="reservation-modal">
+      <div className="reservation-modal-content">
         <h3>Nowa rezerwacja</h3>
         <p>Data: {date}</p>
         <p>Tor: {lane}</p>
@@ -38,8 +38,8 @@ export default function ReservationModal({ date, lane, start, defaultName, onSav
         <br />
         <br />
 
-        <button onClick={save}>Zarezerwuj</button>
-        <button style={{ marginLeft: "10px" }} onClick={onClose}>
+        <button className="btn btn-success" onClick={save}>Zarezerwuj</button>
+        <button style={{ marginLeft: "10px" }} className="btn btn-secondary ms-2" onClick={onClose}>
           Anuluj
         </button>
       </div>

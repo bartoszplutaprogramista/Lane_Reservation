@@ -7,6 +7,7 @@ import ReservationCalendar from "./components/ReservationCalendar";
 import ReservationModal from "./components/ReservationModal";
 import UserBar from "./components/UserBar";
 import useReservations from "./hooks/useReservations";
+import SchedulePreview from "./components/SchedulePreview";
 // po komponentach, żeby nasze style nadpisywały style kalendarza
 import "./App.css";
 
@@ -56,6 +57,8 @@ function App() {
         onChange={setSelectedDate}
         reservations={reservations}
       />
+
+      <SchedulePreview day={selectedDate} reservations={reservations} />
 
       <DaySchedule
         day={selectedDate}

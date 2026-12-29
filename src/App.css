@@ -24,6 +24,7 @@
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 1000;
 
   background: rgba(0, 0, 0, 0.5);
 
@@ -36,6 +37,24 @@
   background: white;
   padding: 25px;
   border-radius: 10px;
+  box-sizing: border-box;
+  width: 350px;
+  max-width: calc(100% - 32px);
+  /* margines na małych ekranach */
+}
+
+.modal-content input,
+.modal-content select {
+  box-sizing: border-box;
+  /* padding nie poszerza pola */
+  width: 100%;
+  padding: 8px;
+}
+
+/* .modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
   min-width: 350px;
 }
 
@@ -43,7 +62,7 @@
 .modal-content select {
   width: 100%;
   padding: 8px;
-}
+} */
 
 /* .reserved-day {
   background: red !important;
@@ -324,6 +343,67 @@ td {
 
 .auth-error {
   color: #c00;
+}
+
+/* Miniatura grafiku, widoczna tylko na węższych ekranach */
+.schedule-preview {
+  display: none;
+}
+
+@media (max-width: 1125px) {
+  .schedule-preview {
+    display: block;
+    width: 350px;
+    /* tyle co kalendarz */
+    max-width: 100%;
+    margin: 0 auto 20px;
+    font-size: 11px;
+  }
+
+  .preview-header,
+  .preview-body {
+    display: grid;
+    grid-template-columns: 36px repeat(6, 1fr);
+  }
+
+  .preview-body {
+    height: 270px;
+    /* 15 px na godzinę */
+    margin-top: 4px;
+  }
+
+  .preview-hours,
+  .preview-lane {
+    position: relative;
+  }
+
+  .preview-hours span {
+    position: absolute;
+    right: 4px;
+    transform: translateY(-50%);
+  }
+
+  .preview-lane {
+    /* linie co 3 godziny */
+    background: repeating-linear-gradient(#ccc 0 1px, transparent 1px 45px);
+    border-left: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .preview-lane:last-child {
+    border-right: 1px solid #ccc;
+  }
+
+  .preview-block {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    background: gray;
+  }
+
+  .preview-block.mine {
+    background: red;
+  }
 }
 
 /* Węższe ekrany: tabela zachowuje rozmiar i dostaje suwaki */
